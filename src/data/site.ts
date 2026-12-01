@@ -205,96 +205,84 @@ export const projects: Project[] = [
   },
 ]
 
-export const aiTrack = {
-  eyebrow: 'Exploring AI and building with it',
-  title: 'Learning the fundamentals, then shipping with them',
-  blurb:
-    "I'm not an AI researcher — I'm a builder learning the stack honestly. That means understanding the maths behind a model before wiring an API into a product.",
-  groups: [
-    {
-      id: 'foundations',
-      title: 'Foundations',
-      items: ['Python', 'NumPy', 'Pandas', 'Matplotlib'],
-    },
-    {
-      id: 'ml',
-      title: 'Machine Learning',
-      items: ['ML fundamentals', 'Linear Regression', 'Logistic Regression'],
-    },
-    {
-      id: 'llm',
-      title: 'LLMs & Applications',
-      items: ['LLM fundamentals', 'RAG', 'Gemini API', 'AI agents', 'AI product development'],
-    },
-  ],
-} as const
-
-export type Milestone = {
+export type Experience = {
   id: string
   title: string
-  description: string
+  role: string
+  /** Right-aligned status line. Kept factual — no invented dates. */
+  when: string
+  summary: string
+  details: string[]
+  tags: { label: string; items: string[] }[]
+  /** Letters shown in the square logo tile. */
+  mark: string
 }
 
-export const timeline: Milestone[] = [
+export const experience: Experience[] = [
   {
-    id: 'start',
-    title: 'Started programming & web development',
-    description: 'First lines of code, first pages on a screen — and the realisation that software is buildable.',
+    id: 'hasino',
+    title: 'Hasino',
+    role: 'Founder & builder · Salon discovery and booking',
+    when: 'Currently building',
+    mark: 'H',
+    summary:
+      'Building a salon discovery and booking platform that makes bookings simpler for customers and salon owners.',
+    details: projects[0].buildingNow,
+    tags: [{ label: 'Tech', items: projects[0].tech }],
   },
   {
-    id: 'frontend',
-    title: 'Learned frontend fundamentals',
-    description: 'HTML, CSS and JavaScript, with real attention to layout, state and how the browser actually works.',
+    id: 'university',
+    title: 'Rishihood University × Newton School of Technology',
+    role: 'B.Tech · Computer Science & AI',
+    when: 'Student',
+    mark: 'RU',
+    summary: 'Studying computer science with a focus on AI, while building products alongside the coursework.',
+    details: [
+      'Learning backend engineering: Node.js, Express, auth and relational databases.',
+      'AI foundations: Python data stack, ML fundamentals, LLMs, RAG and the Gemini API.',
+    ],
+    tags: [{ label: 'Interests', items: [...profile.interests] }],
   },
   {
-    id: 'react',
-    title: 'Started React',
-    description: 'Moved from pages to components — composition, reusable UI and building interfaces that scale.',
-  },
-  {
-    id: 'dsa',
-    title: 'Started DSA & Competitive Programming',
-    description: 'Began solving consistently on LeetCode, Codeforces and CodeChef to build algorithmic depth.',
-  },
-  {
-    id: 'backend',
-    title: 'Learned Node.js & Express',
-    description: 'Crossed to the other side of the API — routing, middleware, auth and server-side architecture.',
-  },
-  {
-    id: 'databases',
-    title: 'Learned databases & PostgreSQL',
-    description: 'Relational modelling with PostgreSQL and Prisma, plus the migrations and constraints that keep data honest.',
+    id: 'cp',
+    title: 'Competitive Programming',
+    role: 'LeetCode · Codeforces · CodeChef',
+    when: 'Ongoing',
+    mark: '{}',
+    summary: '350+ problems solved, building the algorithmic instinct that shows up later in product code.',
+    details: [
+      'Consistent practice on data structures and algorithms.',
+      'Contests on Codeforces and CodeChef alongside daily LeetCode.',
+    ],
+    tags: [{ label: 'Focus', items: [...problemSolving.focusAreas] }],
   },
   {
     id: 'docdoor',
-    title: 'Worked on DocDoor',
-    description:
-      'An OPD booking and live queue idea for clinics — where I first worked through bookings, queues and the panels around them.',
-  },
-  {
-    id: 'hasino',
-    title: 'Started building Hasino',
-    description:
-      'A salon discovery and booking platform for customers and salon owners — the project I spend most of my build time on.',
-  },
-  {
-    id: 'aiexplore',
-    title: 'Started exploring AI & LLMs',
-    description: 'ML fundamentals, the Python data stack, and building applications on top of LLMs and the Gemini API.',
-  },
-  {
-    id: 'ongoing',
-    title: 'Still building, still solving',
-    description: 'Competitive programming alongside the build — 350+ problems solved and counting.',
+    title: 'DocDoor',
+    role: 'OPD booking & live queue for clinics',
+    when: 'Earlier project',
+    mark: 'D',
+    summary:
+      'Where I first worked through bookings, queues and the admin panels around them. The lessons carried into Hasino.',
+    details: [
+      'Designed booking and live-queue flows for clinic OPDs.',
+      'Built the patient and clinic panels around the queue.',
+    ],
+    tags: [],
   },
 ]
 
 export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'problem-solving', label: 'Problem Solving' },
+  { id: 'hero', label: 'Home' },
+  { id: 'experience', label: 'Journey' },
   { id: 'projects', label: 'Projects' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'activity', label: 'Activity' },
 ] as const
+
+/** GitHub username, derived from VITE_GITHUB_URL, used for the contribution graph. */
+export const githubUser: string | null = (() => {
+  const url = socials.find((s) => s.id === 'github')?.href
+  const match = url?.match(/github\.com\/([^/?#]+)/i)
+  return match ? match[1] : null
+})()
