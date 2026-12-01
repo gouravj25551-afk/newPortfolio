@@ -1,82 +1,99 @@
 @import "tailwindcss";
 
+/* Dark mode follows a `.dark` class on <html> (set by useTheme + the inline script in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
-  /* Surfaces — dark-first, near-black with a cool cast */
-  --color-ink-950: #06070c;
-  --color-ink-900: #0a0c14;
-  --color-ink-800: #10131f;
-  --color-ink-700: #171b2b;
-  --color-ink-600: #222738;
+  /* Semantic colours — values swap between light and dark below */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-solid: var(--solid);
+  --color-on-solid: var(--on-solid);
+  --color-live: #22c55e;
 
-  /* Accents — restrained blue → violet */
-  --color-accent-400: #7aa2ff;
-  --color-accent-500: #4f7dfb;
-  --color-accent-600: #3a5fe0;
-  --color-violet-400: #a78bfa;
-  --color-violet-500: #8b5cf6;
-
-  --color-muted: #98a2b8;
-  --color-faint: #6b7590;
-
-  --radius-xl2: 1.25rem;
-
-  --animate-float: float 18s ease-in-out infinite;
-  --animate-drift: drift 26s ease-in-out infinite;
-  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
 }
 
-@keyframes float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -22px, 0); }
-}
-
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(30px, -18px, 0) scale(1.08); }
-}
-
-@keyframes shimmer {
-  from { background-position: 0% 50%; }
-  to { background-position: 200% 50%; }
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 @layer base {
   :root {
+    color-scheme: light;
+    --page: #fafafa;
+    --surface: #ffffff;
+    --subtle: #f4f4f5;
+    --line: #e7e7ea;
+    --fg: #0a0a0a;
+    --muted: #52525b;
+    --faint: #8a8a93;
+    --solid: #0a0a0a;
+    --on-solid: #fafafa;
+    --hatch: rgba(0, 0, 0, 0.055);
+    --heat-0: #ececef;
+    --heat-1: #bbf7d0;
+    --heat-2: #86efac;
+    --heat-3: #4ade80;
+    --heat-4: #16a34a;
+  }
+
+  .dark {
     color-scheme: dark;
+    --page: #09090b;
+    --surface: #0c0c0e;
+    --subtle: #18181b;
+    --line: #232328;
+    --fg: #fafafa;
+    --muted: #a1a1aa;
+    --faint: #71717a;
+    --solid: #fafafa;
+    --on-solid: #0a0a0a;
+    --hatch: rgba(255, 255, 255, 0.045);
+    --heat-0: #1c1c20;
+    --heat-1: #14532d;
+    --heat-2: #166534;
+    --heat-3: #22c55e;
+    --heat-4: #4ade80;
   }
 
   html {
     scroll-behavior: smooth;
-    /* Offset anchor jumps so headings clear the fixed navbar */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-ink-950 text-slate-200 font-sans antialiased;
-    /* Base ambience: a very soft dual-tone wash behind everything */
-    background-image:
-      radial-gradient(60rem 40rem at 15% -10%, color-mix(in oklab, var(--color-accent-500) 14%, transparent), transparent 60%),
-      radial-gradient(50rem 34rem at 90% 5%, color-mix(in oklab, var(--color-violet-500) 12%, transparent), transparent 60%);
-    background-attachment: fixed;
+    @apply bg-page text-fg font-sans antialiased;
+    /* Diagonal hatching in the gutters either side of the content column */
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--hatch) 0 1px,
+      transparent 1px 9px
+    );
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent-500) 40%, transparent);
-    color: #fff;
+    background: var(--solid);
+    color: var(--on-solid);
   }
 
-  /* Visible, consistent keyboard focus across every interactive element */
   :focus-visible {
-    outline: 2px solid var(--color-accent-400);
+    outline: 2px solid var(--fg);
     outline-offset: 3px;
-    border-radius: 0.5rem;
+    border-radius: 0.375rem;
   }
 
-  h1, h2, h3, h4 {
-    @apply text-white tracking-tight text-balance;
+  h1, h2, h3 {
+    @apply tracking-tight text-balance;
   }
 
   p {
@@ -85,59 +102,37 @@
 }
 
 @layer components {
-  /*
-   * Translucent panel for cards and chips. Deliberately *without*
-   * backdrop-filter: stacking dozens of blur layers is expensive, and Chrome
-   * intermittently drops the text inside them. The blur is reserved for the
-   * two surfaces that genuinely sit over moving content — see .glass-blur.
-   */
-  .glass {
-    @apply border border-white/10 bg-white/[0.035];
+  /* Small uppercase mono label used for row headings and stat captions */
+  .label {
+    @apply font-mono text-[11px] tracking-[0.14em] text-faint uppercase;
   }
 
-  /* Frosted surface for overlays that scroll over the page (navbar, mobile sheet) */
-  .glass-blur {
-    @apply backdrop-blur-xl;
+  /* Underlined inline emphasis in prose */
+  .mark {
+    @apply font-medium text-fg underline decoration-line decoration-2 underline-offset-4;
   }
 
-  .glass-hover {
-    @apply transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.06];
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-1 text-xs text-muted;
   }
 
-  .text-gradient {
-    @apply bg-gradient-to-br from-white via-white to-accent-400 bg-clip-text text-transparent;
+  .btn-solid {
+    @apply inline-flex items-center gap-2 rounded-md bg-solid px-3 py-1.5 text-xs font-medium text-on-solid
+           transition-[opacity,transform] duration-150 hover:opacity-85 active:scale-[0.97];
   }
 
-  .text-gradient-accent {
-    @apply bg-gradient-to-r from-accent-400 via-violet-400 to-accent-400 bg-clip-text text-transparent;
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg
+           transition-colors duration-150 hover:bg-subtle;
   }
 
-  /* Section eyebrow label */
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5
-           px-3 py-1 font-mono text-xs tracking-widest text-accent-400 uppercase;
+  /* Dot-matrix texture for the banner */
+  .dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.2px);
+    background-size: 7px 7px;
   }
 }
 
-@layer utilities {
-  /* Faint engineering grid — used behind the hero and a few sections */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-  }
-
-  .mask-fade-radial {
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 100%);
-  }
-}
-
-/* Respect the user's motion preference: kill transitions, animations and smooth scroll */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

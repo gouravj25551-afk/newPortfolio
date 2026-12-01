@@ -3,58 +3,22 @@ import { Reveal } from './Reveal'
 
 type SectionProps = {
   id: string
-  eyebrow?: string
-  title: ReactNode
-  description?: ReactNode
+  title: string
   children: ReactNode
-  className?: string
-  /** Centres the header block — used for the wider, statement-style sections. */
-  centered?: boolean
+  /** Drop the inner padding for sections whose rows run edge to edge. */
+  flush?: boolean
 }
 
-/**
- * Standard section shell: consistent rhythm, max width and heading structure.
- * Every section is a landmark with its heading wired up via aria-labelledby.
- */
-export function Section({
-  id,
-  eyebrow,
-  title,
-  description,
-  children,
-  className = '',
-  centered = false,
-}: SectionProps) {
-  const headingId = `${id}-heading`
-
+/** One ruled band of the page: a title row, then its content. */
+export function Section({ id, title, children, flush = false }: SectionProps) {
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className={`relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:py-32 ${className}`}
-    >
-      <header className={`mb-12 max-w-2xl sm:mb-16 ${centered ? 'mx-auto text-center' : ''}`}>
-        {eyebrow && (
-          <Reveal>
-            <p className="eyebrow">{eyebrow}</p>
-          </Reveal>
-        )}
-        <Reveal delay={0.05}>
-          <h2
-            id={headingId}
-            className="mt-5 text-3xl font-semibold sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
-          >
-            {title}
-          </h2>
-        </Reveal>
-        {description && (
-          <Reveal delay={0.1}>
-            <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{description}</p>
-          </Reveal>
-        )}
-      </header>
-
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
+      <h2 id={`${id}-title`} className="px-5 py-4 text-lg font-semibold sm:px-8">
+        {title}
+      </h2>
+      <Reveal y={12} className={`border-t border-line ${flush ? '' : 'px-5 py-5 sm:px-8'}`}>
+        {children}
+      </Reveal>
     </section>
   )
 }
