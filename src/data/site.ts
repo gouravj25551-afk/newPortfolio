@@ -89,7 +89,6 @@ export const experience: Experience[] = [
     tint: '#22c55e',
     link: 'https://webwatch.site',
     stats: [
-      { value: '25+', label: 'Merged PRs' },
       { value: '1 min', label: 'Scheduler tick' },
       { value: '3x', label: 'Retry check' },
       { value: '2', label: 'Paid plans' },
@@ -171,8 +170,8 @@ export const projects: Project[] = [
     description:
       'Monitors websites and APIs, confirms downtime with retries, and sends email, Slack and team alerts. One Cloudflare Worker runs the app, API and scheduler.',
     status: 'live',
-    metric: '25+',
-    metricLabel: 'merged PRs',
+    metric: '1 min',
+    metricLabel: 'check interval',
     tint: '#22c55e',
     tech: ['React', 'Cloudflare Workers', 'D1', 'Resend'],
     liveUrl: 'https://webwatch.site',
