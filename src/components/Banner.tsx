@@ -113,18 +113,18 @@ function Scene() {
       <g className="head-bob">
         <rect x="105" y="108" width="10" height="11" fill="#d9a07a" />
         <rect x="93.5" y="80" width="33" height="35" rx="14" fill={SKIN} />
-        {/* Short crop with a messy fringe */}
-        <path d="M94 91 Q93 77 110 76 Q127 77 126 91 Q124 85 120 86 L117 82 L113 86 L108 82 L104 86 L100 83 Q96 85 94 91 Z" fill="#1c1917" />
-        {/* Stubble beard along the jaw */}
-        <path d="M94.5 100 Q95 115 110 115.5 Q125 115 125.5 100 Q122 109 110 110 Q98 109 94.5 100 Z" fill="#3b2418" opacity="0.6" />
+        {/* Short sides, swept-up quiff on top */}
+        <path d="M94 92 Q92 80 98 75 Q105 69 115 70 Q125 71 127.5 79 Q129 85 126 92 Q125 85 120 83.5 Q112 82.5 105 84 Q98 85.5 94 92 Z" fill="#1c1917" />
+        <path d="M99 81 Q103 66 121 68 Q127 69 128 74 Q120 70.5 113 73 Q107 75 104 82 Z" fill="#292524" />
+        <path d="M106 75 Q112 70 120 70.5" fill="none" stroke="#44403c" strokeWidth="1" strokeLinecap="round" />
         {/* Eyebrows */}
-        <rect x="101" y="92" width="6" height="1.8" rx="0.9" fill="#1c1917" />
-        <rect x="113" y="92" width="6" height="1.8" rx="0.9" fill="#1c1917" />
+        <rect x="101.5" y="92.2" width="5.5" height="1.4" rx="0.7" fill="#1c1917" />
+        <rect x="113" y="92.2" width="5.5" height="1.4" rx="0.7" fill="#1c1917" />
         <g className="blink">
           <rect x="102.5" y="96" width="2.6" height="4" rx="1.3" fill="#1c1917" />
           <rect x="114.9" y="96" width="2.6" height="4" rx="1.3" fill="#1c1917" />
         </g>
-        <path d="M106.5 105 Q110 107.5 113.5 105" fill="none" stroke="#7c2d12" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M106 104.5 Q110 108 114 104.5" fill="none" stroke="#7c2d12" strokeWidth="1.3" strokeLinecap="round" />
         <path d="M91 98 A19 19 0 0 1 129 98" fill="none" stroke="#27272a" strokeWidth="3.2" />
         <rect x="87" y="92" width="7" height="13" rx="3" fill="#4ade80" />
         <rect x="126" y="92" width="7" height="13" rx="3" fill="#4ade80" />
