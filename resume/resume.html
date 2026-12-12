@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Gourav Jain — Resume</title>
+<!-- Source for public/resume.pdf. Rebuild with: npm run resume -->
+<style>
+  @page { size: A4; margin: 9mm 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt; line-height: 1.27; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 20pt; letter-spacing: -0.3pt; }
+  .contact { margin-top: 2pt; color: #333; font-size: 9pt; }
+  .contact a { border-bottom: 0.5pt solid #999; }
+  .summary { margin-top: 5pt; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.8pt; border-bottom: 0.8pt solid #111; padding-bottom: 1.5pt; margin: 7pt 0 3pt; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; }
+  .entry { margin-bottom: 3.5pt; }
+  .title { font-weight: 700; }
+  .meta { color: #444; white-space: nowrap; }
+  .sub { color: #444; font-style: italic; }
+  ul { margin: 1.5pt 0 0 12pt; }
+  li { margin-bottom: 0.5pt; }
+  .skills div { margin-bottom: 1.5pt; }
+  .skills b { display: inline-block; min-width: 82pt; }
+</style>
+</head>
+<body>
+  <h1>Gourav Jain</h1>
+  <div class="contact">
+    Full-stack Developer · AI &nbsp;|&nbsp; Haryana, India &nbsp;|&nbsp; gouravjain3107@gmail.com &nbsp;|&nbsp;
+    <a href="https://gouravjain.me">gouravjain.me</a> &nbsp;|&nbsp;
+    <a href="https://github.com/gouravj25551-afk">github.com/gouravj25551-afk</a> &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/gourav-jain-43841b37a/">LinkedIn</a> &nbsp;|&nbsp;
+    <a href="https://leetcode.com/u/JAINGOURAV/">LeetCode</a>
+  </div>
+  <p class="summary">Full-stack developer who builds and runs production SaaS and AI tools. 30 merged pull requests to Sugar Labs' Music Blocks. Seeking a full-stack or AI engineering internship.</p>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><span><span class="title">Rishihood University × Newton School of Technology</span> — B.Tech, Computer Science &amp; AI</span><span class="meta">Expected 2029</span></div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><span class="title">Open Source Contributor — Sugar Labs (Music Blocks)</span><span class="meta">Aug 2026 – Present · Remote</span></div>
+    <ul>
+      <li>Merged <b>30 pull requests</b> into Music Blocks, a JavaScript visual music-programming platform used in classrooms; 3 more in review.</li>
+      <li>Fixed MusicXML, microtonal and 21-EDO tuning import bugs, the JavaScript code exporter (fall-through switch defaults) and named-block execution.</li>
+      <li>Improved editor reliability: macOS Cmd+Z undo, toolbar/tooltip crashes, canvas controls after fullscreen resize, widget state saved on close.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Founder &amp; Sole Engineer — WebWatch</span> (<a href="https://webwatch.site">webwatch.site</a>) · React, Cloudflare Workers, D1</span><span class="meta">2026 – Present</span></div>
+    <ul>
+      <li>Built and run an uptime-monitoring SaaS end to end; one Cloudflare Worker serves the React app, REST API and cron scheduler on D1.</li>
+      <li>Confirm downtime with 3 retries before opening an incident; track recovery, uptime % and 1/7/30-day history; shipped via <b>25+ merged PRs</b>.</li>
+      <li>Built durable alerting: Resend email logged and retried on failure, Slack via OAuth, and team alerts for up to 5 recipients.</li>
+      <li>Hardened outbound checks against SSRF: blocked private/reserved IPs, validated redirects and pinned DNS addresses.</li>
+      <li>Fixed production incidents: a scheduler that stopped after the first daily check, and queries that exhausted the database's daily read limit.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Full-stack Developer — Mentio</span> (<a href="https://mentio-lac.vercel.app">mentio-lac.vercel.app</a>) · Next.js, PostgreSQL, Supabase</span><span class="meta">2026</span></div>
+    <ul>
+      <li>Built the launch foundation of a mentorship marketplace: Supabase, mentor approval queue, transactional email and CI.</li>
+      <li>Booking engine generates time-zone-aware slots and prevents double bookings with advisory locks and a PostgreSQL exclusion constraint.</li>
+      <li>Auth with NextAuth v5: email verification, hashed single-use reset tokens, database-backed rate limits, server-side role checks.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><span><span class="title">FirstReach — AI job outreach with human approval</span> · TypeScript, Node.js, LLM API, GitHub Actions</span><a class="meta" href="https://github.com/gouravj25551-afk/FirstReach">GitHub</a></div>
+    <ul>
+      <li>Finds companies hiring in a niche via Google Programmable Search and the HN "Who is hiring" API, then drafts a cold email per role with an LLM.</li>
+      <li>Nothing is sent automatically: every email waits for human approval; respects robots.txt and hard-blocks job portals in code.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Mentio Outreach — AI lead finder</span> · Next.js, Claude API (web search tool), Vercel Cron</span></div>
+    <ul>
+      <li>Daily cron uses the Claude API with server-side web search to find 50–60 mentor prospects and draft a personal message for each; a human sends it.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Hasino — Salon booking marketplace</span> · Node.js, PostgreSQL, Clerk, Razorpay</span></div>
+    <ul>
+      <li>Availability engine with chair-based capacity; a payment hold reserves a chair and confirms the booking only after Razorpay verifies payment.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">DocDoor — Clinic OPD management</span> · Next.js, Prisma, PostgreSQL, Clerk</span><a class="meta" href="https://doc-door-kt6r-gouravj25551-afks-projects.vercel.app/">Live</a></div>
+    <ul>
+      <li>Real-time patient queue: a patient registered at reception appears instantly in the doctor's queue; role-based access for owner, doctor and front desk.</li>
+    </ul>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div><b>Languages</b> TypeScript, JavaScript, Python, C++, SQL</div>
+    <div><b>Frontend</b> React, Next.js, Tailwind CSS, Vite</div>
+    <div><b>Backend</b> Node.js, Express, REST APIs, NextAuth, Clerk, webhooks, cron jobs</div>
+    <div><b>Databases</b> PostgreSQL, Prisma, Supabase, Cloudflare D1 (SQLite)</div>
+    <div><b>AI</b> Claude API, Gemini API, LLM tool use, RAG, prompt design, NumPy, Pandas</div>
+    <div><b>Cloud &amp; Tools</b> Cloudflare Workers, Vercel, Render, GitHub Actions, Docker, Git</div>
+  </div>
+
+  <h2>Achievements</h2>
+  <ul>
+    <li><b>31 merged upstream pull requests</b> across Sugar Labs (30) and the JSON Schema website (1).</li>
+    <li>Solved <b>350+ DSA problems</b> across LeetCode, Codeforces and CodeChef.</li>
+    <li>Built, launched and operate a live SaaS product (WebWatch) as a solo developer.</li>
+  </ul>
+</body>
+</html>

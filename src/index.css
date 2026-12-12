@@ -133,6 +133,39 @@
   }
 }
 
+/* Banner scene */
+.code-scroll { animation: code-scroll 9s linear infinite; }
+@keyframes code-scroll { to { transform: translateY(var(--block)); } }
+
+.head-bob { transform-box: fill-box; transform-origin: 50% 100%; animation: head-bob 0.9s ease-in-out infinite alternate; }
+@keyframes head-bob { to { transform: translateY(1.6px) rotate(-1.5deg); } }
+
+.blink { transform-box: fill-box; transform-origin: center; animation: eye-blink 4.5s infinite; }
+@keyframes eye-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+.type-tap { animation: type-tap 0.22s ease-in-out infinite alternate; }
+@keyframes type-tap { to { transform: translateY(-2.5px); } }
+
+.glow { animation: glow 2.4s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.45; } to { opacity: 1; } }
+
+.float-up { opacity: 0; animation: float-up 5.6s ease-out infinite; }
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-70px); }
+}
+
+.steam { opacity: 0; animation: steam 2.2s ease-out infinite; }
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(2px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

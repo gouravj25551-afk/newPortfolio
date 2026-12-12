@@ -9,23 +9,23 @@
       // Apply the saved (or system) theme before first paint to avoid a flash.
       try {
         var t = localStorage.getItem('theme')
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+        if (t !== 'light')
           document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
 
-    <title>Gourav Jain — Computer Science &amp; AI</title>
+    <title>Gourav Jain — Full-stack &amp; AI Developer</title>
     <meta
       name="description"
-      content="Gourav Jain — Computer Science &amp; AI student building full-stack products, exploring AI, and solving problems through competitive programming."
+      content="Gourav Jain — full-stack developer building production SaaS and AI tools. 30 merged PRs to Sugar Labs Music Blocks. Open to full-stack / AI internships."
     />
     <meta name="author" content="Gourav Jain" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gourav Jain — Computer Science &amp; AI" />
+    <meta property="og:title" content="Gourav Jain — Full-stack &amp; AI Developer" />
     <meta
       property="og:description"
-      content="Building products at the intersection of Code × AI × Real World Problems."
+      content="Full-stack developer who likes owning the whole thing, from the database schema to the deploy."
     />
     <meta name="twitter:card" content="summary_large_image" />
 
