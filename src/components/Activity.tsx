@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { githubUser, problemSolving } from '../data/site'
+import { githubUser } from '../data/site'
 import { Section } from './ui/Section'
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
@@ -139,18 +139,18 @@ export function Activity() {
   const dash = failed ? null : '—'
 
   const stats = [
-    { value: `${problemSolving.count}${problemSolving.countSuffix}`, label: 'Problems solved' },
     s ? { value: data!.total.toLocaleString(), label: 'Contributions' } : dash && { value: dash, label: 'Contributions' },
     s ? { value: `${s.current} day${s.current === 1 ? '' : 's'}`, label: 'Current streak' } : dash && { value: dash, label: 'Current streak' },
     s ? { value: `${s.longest} days`, label: 'Longest streak' } : dash && { value: dash, label: 'Longest streak' },
   ].filter(Boolean) as { value: string; label: string }[]
 
-  // Without GitHub data, fill the row with the competitive-programming platforms instead.
+  // Without GitHub data, show the upstream PR count instead.
   if (failed) stats.push({ value: '31', label: 'Upstream PRs' })
 
   return (
     <Section id="activity" title="Activity" flush>
-      <div className={`grid grid-cols-2 overflow-hidden ${stats.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-2'}`}>
+      <div className="grid overflow-hidden"
+        style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
         {stats.map((st) => (
           <Stat key={st.label} {...st} />
         ))}

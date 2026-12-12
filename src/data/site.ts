@@ -160,6 +160,8 @@ export type Project = {
   tech: string[]
   liveUrl: string | null
   repoUrl: string | null
+  /** Full-page screenshot in /public, scrolled through on hover. */
+  image?: string
 }
 
 export const projects: Project[] = [
@@ -176,6 +178,7 @@ export const projects: Project[] = [
     tech: ['React', 'Cloudflare Workers', 'D1', 'Resend'],
     liveUrl: 'https://webwatch.site',
     repoUrl: `${GH}/webwatch`,
+    image: '/projects/webwatch.webp',
   },
   {
     id: 'mentio',
@@ -190,6 +193,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'PostgreSQL', 'Supabase', 'NextAuth'],
     liveUrl: 'https://mentio-lac.vercel.app',
     repoUrl: `${GH}/mentio`,
+    image: '/projects/mentio.webp',
   },
   {
     id: 'firstreach',

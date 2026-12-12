@@ -7,7 +7,7 @@ import { OpenSource } from './components/OpenSource'
 import { Skills } from './components/Skills'
 import { Activity } from './components/Activity'
 import { Footer } from './components/Footer'
-import { IndexNav } from './components/IndexNav'
+import { TabNav } from './components/TabNav'
 import { CommandPalette } from './components/CommandPalette'
 
 export default function App() {
@@ -33,7 +33,7 @@ export default function App() {
         <Footer />
       </div>
 
-      <IndexNav />
+      <TabNav />
       <CommandPalette />
     </MotionConfig>
   )

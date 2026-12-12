@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import { projects, socials, type Project, type ProjectStatus } from '../data/site'
 import { GithubIcon } from './ui/BrandIcons'
+import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
 
 const statusStyle: Record<ProjectStatus, { label: string; dot: string; ping?: boolean }> = {
@@ -13,7 +15,7 @@ const statusStyle: Record<ProjectStatus, { label: string; dot: string; ping?: bo
 function Status({ status }: { status: ProjectStatus }) {
   const s = statusStyle[status]
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[10.5px] text-muted">
+    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-widest text-faint uppercase">
       <span className="relative flex size-1.5">
         {s.ping && <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-70 ${s.dot}`} />}
         <span className={`relative inline-flex size-1.5 rounded-full ${s.dot}`} />
@@ -23,68 +25,144 @@ function Status({ status }: { status: ProjectStatus }) {
   )
 }
 
-/** A drawn-in-CSS preview tile, so every card has a visual without needing screenshots. */
-function Preview({ p }: { p: Project }) {
+/* ───────────────────────── FirstReach terminal ───────────────────────── */
+
+const script = [
+  { t: '$ firstreach run --niche "ai startups"', c: 'text-white' },
+  { t: '→ reading careers pages (robots.txt respected)', c: 'text-white/50' },
+  { t: '✓ 14 companies hiring for your role', c: 'text-emerald-400' },
+  { t: '→ drafting one short email per role with the LLM', c: 'text-white/50' },
+  { t: '✓ 14 drafts ready for review', c: 'text-emerald-400' },
+  { t: '? send 14 emails? waiting for your approval', c: 'text-amber-300' },
+]
+
+/** Types the script out line by line, then starts over. Runs only while on screen. */
+function Terminal() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [line, setLine] = useState(0)
+  const [chars, setChars] = useState(0)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!visible) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const done = line >= script.length
+    if (still && done) return
+    const full = !done && chars >= script[line].t.length
+    const id = window.setTimeout(
+      () => {
+        if (still) {
+          setLine(script.length)
+        } else if (done) {
+          setLine(0)
+          setChars(0)
+        } else if (full) {
+          setLine(line + 1)
+          setChars(0)
+        } else setChars(chars + 1)
+      },
+      still ? 0 : done ? 2600 : full ? 380 : line === 0 ? 38 : 14,
+    )
+    return () => window.clearTimeout(id)
+  }, [visible, line, chars])
+
   return (
-    <div aria-hidden="true" className="relative h-32 overflow-hidden rounded-lg border border-line bg-[#0a0a0a]">
-      <div className="dots absolute inset-0 opacity-60" />
-      <div className="absolute -top-10 -right-10 size-40 rounded-full blur-2xl" style={{ background: `${p.tint}55` }} />
-      <div className="absolute top-3 left-3 flex gap-1">
-        <span className="size-1.5 rounded-full bg-white/25" />
-        <span className="size-1.5 rounded-full bg-white/25" />
-        <span className="size-1.5 rounded-full bg-white/25" />
-      </div>
-      {p.ai && (
-        <span className="absolute top-2.5 right-3 inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 font-mono text-[9.5px] text-white/80">
-          <Sparkles size={9} /> AI
-        </span>
+    <div ref={ref} className="absolute inset-0 bg-[#0b0b0d] p-4 font-mono text-[10.5px] leading-[1.9] sm:p-5 sm:text-[12px]">
+      {script.map((l, i) =>
+        i < line ? (
+          <p key={i} className={l.c}>
+            {l.t}
+          </p>
+        ) : i === line ? (
+          <p key={i} className={l.c}>
+            {l.t.slice(0, chars)}
+            <span className="ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 animate-blink bg-white/70" />
+          </p>
+        ) : null,
       )}
-      <div className="absolute bottom-3 left-3">
-        <p className="text-2xl font-semibold tracking-tight text-white">{p.metric}</p>
-        <p className="font-mono text-[10px] tracking-wider text-white/45 uppercase">{p.metricLabel}</p>
-      </div>
-      <p className="absolute right-3 bottom-3 font-mono text-[10px] text-white/30">{p.id}</p>
     </div>
   )
 }
 
+/* ─────────────────────────────── Preview ─────────────────────────────── */
+
+const host = (url: string | null, fallback: string) => (url ? new URL(url).host : fallback)
+
+/** A browser window floating on a drifting dot field. Screenshots scroll top to bottom on hover. */
+function Preview({ p }: { p: Project }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="project-field relative overflow-hidden rounded-xl border border-line px-6 pt-6 sm:px-10 sm:pt-8"
+      style={{ '--tint': p.tint } as CSSProperties}
+    >
+      <div className="relative mx-auto overflow-hidden rounded-t-lg border border-b-0 border-line bg-surface shadow-[0_-8px_40px_-12px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+        <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+          <span className="size-2 rounded-full bg-[#ff5f57]" />
+          <span className="size-2 rounded-full bg-[#febc2e]" />
+          <span className="size-2 rounded-full bg-[#28c840]" />
+          <span className="ml-3 truncate rounded bg-subtle px-2 py-0.5 font-mono text-[10px] text-faint">
+            {host(p.liveUrl, `${p.id} — terminal`)}
+          </span>
+        </div>
+        <div className="relative aspect-[16/9] overflow-hidden">
+          {p.image ? (
+            <img
+              src={p.image}
+              alt=""
+              loading="lazy"
+              className="absolute top-0 left-0 w-full transition-[top,translate] duration-[6s] ease-in-out group-hover:top-full group-hover:-translate-y-full"
+            />
+          ) : (
+            <Terminal />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ──────────────────────────────── Card ──────────────────────────────── */
+
 function Card({ p }: { p: Project }) {
   return (
-    <article className="flex flex-col rounded-xl border border-line bg-surface p-3 transition-colors hover:border-faint/60">
+    <article className="group border-b border-line px-5 py-6 sm:px-8 sm:py-8">
       <Preview p={p} />
-      <div className="flex flex-1 flex-col px-1 pt-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[15px] font-semibold">{p.name}</h3>
-          <Status status={p.status} />
-        </div>
-        <p className="mt-0.5 text-xs text-faint">{p.tagline}</p>
-        <p className="mt-2.5 flex-1 text-[13px] leading-relaxed text-muted">{p.description}</p>
-        <ul className="mt-3 flex flex-wrap gap-1">
-          {p.tech.map((t) => (
-            <li key={t} className="chip !px-1.5 !py-0.5 !text-[10.5px]">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3.5 flex gap-3 border-t border-line pt-3 text-xs">
-          {p.liveUrl && (
-            <a
-              href={p.liveUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="group inline-flex items-center gap-1 font-medium text-fg hover:underline"
-            >
-              Live{' '}
-              <ArrowUpRight size={12} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          )}
-          {p.repoUrl && (
-            <a href={p.repoUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-muted hover:text-fg">
-              <GithubIcon width={12} height={12} /> Code
-            </a>
-          )}
-          {!p.liveUrl && !p.repoUrl && <span className="text-faint">Private repo · demo on request</span>}
-        </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
+        <Status status={p.status} />
+        {p.ai && (
+          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-muted">
+            <Sparkles size={10} /> AI
+          </span>
+        )}
+      </div>
+      <p className="mt-2 text-[14px] leading-relaxed text-muted">{p.description}</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {p.tech.map((t) => (
+          <li key={t} className="chip">
+            {t}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {p.liveUrl && (
+          <a href={p.liveUrl} target="_blank" rel="noreferrer noopener" className="btn-solid group/btn">
+            {p.status === 'live' ? 'Live' : 'Visit'}
+            <ArrowUpRight size={13} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </a>
+        )}
+        {p.repoUrl && (
+          <a href={p.repoUrl} target="_blank" rel="noreferrer noopener" className="btn-ghost">
+            <GithubIcon width={13} height={13} /> Code
+          </a>
+        )}
       </div>
     </article>
   )
@@ -95,17 +173,17 @@ export function Projects() {
 
   return (
     <Section id="projects" title="Projects" flush>
-      <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6">
-        {projects.map((p) => (
-          <Card key={p.id} p={p} />
-        ))}
-      </div>
+      {projects.map((p, i) => (
+        <Reveal key={p.id} delay={i * 0.05} y={24}>
+          <Card p={p} />
+        </Reveal>
+      ))}
       {github && (
         <a
           href={`${github}?tab=repositories`}
           target="_blank"
           rel="noreferrer noopener"
-          className="group flex items-center justify-center gap-1.5 border-t border-line py-4 text-xs text-muted transition-colors hover:bg-subtle/60 hover:text-fg"
+          className="group flex items-center justify-center gap-1.5 py-4 text-xs text-muted transition-colors hover:bg-subtle/60 hover:text-fg"
         >
           All repositories
           <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
