@@ -44,6 +44,11 @@
     --heat-2: #86efac;
     --heat-3: #4ade80;
     --heat-4: #16a34a;
+    --lc-0: #ececef;
+    --lc-1: #fde68a;
+    --lc-2: #fcd34d;
+    --lc-3: #f59e0b;
+    --lc-4: #d97706;
   }
 
   .dark {
@@ -63,6 +68,11 @@
     --heat-2: #166534;
     --heat-3: #22c55e;
     --heat-4: #4ade80;
+    --lc-0: #1c1c20;
+    --lc-1: #5c3d0a;
+    --lc-2: #8a5a0b;
+    --lc-3: #d4890f;
+    --lc-4: #ffa116;
   }
 
   html {
