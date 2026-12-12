@@ -21,7 +21,7 @@ export const profile = {
   role: 'Full-stack developer · AI',
   tagline: 'Full-stack developer who likes owning the whole thing, from the database schema to the deploy.',
   /** Path to a PDF in /public. Set to null to hide the Resume button. */
-  resumeUrl: '/resume.pdf' as string | null,
+  resumeUrl: '/Gourav_Jain_Resume.pdf' as string | null,
 }
 
 export type SocialLink = { id: string; label: string; href: string | null }

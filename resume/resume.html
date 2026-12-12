@@ -6,11 +6,11 @@
 <!-- Source for public/resume.pdf. Rebuild with: npm run resume
      Format: one page, single column, plain text (ATS-safe). No photo, age, icons or tables. -->
 <style>
-  @page { size: A4; margin: 10mm 12mm 9mm; }
+  @page { size: A4; margin: 9mm 12mm 8mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
-    font-size: 10.2pt; line-height: 1.32; color: #111;
+    font-size: 10pt; line-height: 1.28; color: #111;
   }
   a { color: inherit; text-decoration: none; }
 
@@ -22,7 +22,7 @@
 
   h2 {
     font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9pt;
-    border-bottom: 0.7pt solid #111; padding-bottom: 1.5pt; margin: 10pt 0 4pt;
+    border-bottom: 0.7pt solid #111; padding-bottom: 1.5pt; margin: 8.5pt 0 3.5pt;
   }
   .entry { margin-bottom: 5.5pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
@@ -39,6 +39,7 @@
   li::marker { font-size: 8pt; }
 
   .skills p { margin-bottom: 2pt; }
+  .tech { margin: 1.5pt 0 0 13pt; font-size: 9.2pt; color: #333; }
 </style>
 </head>
 <body>
@@ -58,64 +59,57 @@
   <h2>Experience</h2>
   <div class="entry">
     <div class="row"><span class="org">Sugar Labs — Music Blocks</span><span class="date">Aug 2026 – Present</span></div>
-    <div class="row"><span class="role">Open Source Contributor</span><span class="loc">Remote</span></div>
+    <div class="row"><span><span class="role">Open Source Contributor</span> <span class="stack">| JavaScript, Web Audio API, MusicXML, Jest, Git</span></span><span class="loc">Remote</span></div>
     <ul>
-      <li>Merged <b>30 pull requests</b> into Music Blocks, a large JavaScript music-programming platform used in classrooms.</li>
-      <li>Fixed music-theory bugs: MusicXML accidentals, microtonal notes, 21-EDO mode imports, invalid octave ratios.</li>
-      <li>Fixed the JavaScript exporter so <i>switch</i> defaults no longer fall through; made named blocks run correctly.</li>
-      <li>Fixed editor bugs: macOS Cmd+Z undo, toolbar crashes, canvas controls after resize, widget state on close.</li>
+      <li>Shipped <b>30 merged pull requests</b> to Music Blocks, a visual music-programming platform used in schools, working in a large legacy JavaScript codebase through maintainer code review.</li>
+      <li>Fixed music-theory correctness bugs in MusicXML export, microtonal notes, 21-EDO mode imports and octave ratios.</li>
+      <li>Repaired the JavaScript code exporter (<i>switch</i> defaults falling through) and named-block execution.</li>
+      <li>Improved the editor: macOS Cmd+Z undo, toolbar crash fixes, canvas controls after resize and widget state on close.</li>
     </ul>
   </div>
   <div class="entry">
     <div class="row"><span><span class="org">WebWatch</span> <span class="stack">— Uptime monitoring SaaS</span></span><span class="date">2026 – Present</span></div>
-    <div class="row"><span class="role">Founder &amp; Sole Engineer</span><span class="link"><a href="https://webwatch.site">webwatch.site</a></span></div>
+    <div class="row"><span><span class="role">Founder &amp; Sole Engineer</span> <span class="stack">| React, Cloudflare Workers, D1 (SQLite), Resend, OAuth</span></span><span class="link"><a href="https://webwatch.site">webwatch.site</a></span></div>
     <ul>
-      <li>Built and run it end to end: one Cloudflare Worker serves the React app, REST API and 1-minute cron on D1.</li>
-      <li>Cut false alerts by confirming downtime with 3 attempts before opening an incident; tracks 1/7/30-day uptime.</li>
-      <li>Built alerting with retried email (Resend), Slack via OAuth, and team alerts for up to 5 recipients.</li>
-      <li>Hardened checks against SSRF: blocked private/reserved IPs, validated redirects, pinned resolved DNS.</li>
-      <li>Fixed production incidents: a scheduler that stalled after one run, and queries exhausting the DB read limit.</li>
+      <li>Built and run it solo: one Cloudflare Worker serves the React app, REST API and 1-min cron on D1.</li>
+      <li>Reduced false alerts by confirming downtime with 3 checks before opening an incident; tracks 1/7/30-day uptime.</li>
+      <li>Built multi-channel alerting: email via Resend with retry, Slack via OAuth and team alerts for up to 5 people.</li>
+      <li>Secured user-supplied URL checks against SSRF (blocked private IP ranges, validated redirects, pinned DNS) and fixed production incidents, including a stalled scheduler and queries exhausting the D1 read limit.</li>
     </ul>
   </div>
   <div class="entry">
     <div class="row"><span><span class="org">Mentio</span> <span class="stack">— Mentorship marketplace</span></span><span class="date">2026</span></div>
-    <div class="row"><span class="role">Full-stack Developer</span><span class="link"><a href="https://mentio-lac.vercel.app">mentio-lac.vercel.app</a></span></div>
+    <div class="row"><span><span class="role">Full-stack Developer</span> <span class="stack">| Next.js, TypeScript, PostgreSQL, Supabase, NextAuth, Vercel</span></span><span class="link"><a href="https://mentio-lac.vercel.app">mentio-lac.vercel.app</a></span></div>
     <ul>
-      <li>Built a time-zone-aware booking engine that blocks double bookings via advisory locks + exclusion constraint.</li>
-      <li>Auth with NextAuth v5: email verification, hashed reset tokens, DB-backed rate limits, server-side role checks.</li>
-      <li>Set up the launch foundation: Supabase, mentor approval queue, transactional email and CI.</li>
+      <li>Built a time-zone-aware booking engine that blocks double bookings using Postgres advisory locks and constraints.</li>
+      <li>Implemented auth with NextAuth v5: email verification, hashed reset tokens, DB-backed rate limits, server-side roles.</li>
+      <li>Set up the launch foundation: Supabase, a mentor approval queue, transactional email and CI.</li>
     </ul>
   </div>
 
   <h2>Projects</h2>
   <div class="entry">
-    <div class="row"><span><span class="org">FirstReach</span> <span class="stack">| TypeScript, Node.js, LLM API, GitHub Actions</span></span><span class="link"><a href="https://github.com/gouravj25551-afk/FirstReach">github.com/gouravj25551-afk/FirstReach</a></span></div>
+    <div class="row"><span><span class="org">FirstReach</span> <span class="stack">— AI job outreach | TypeScript, Node.js, LLM API, GitHub Actions</span></span><span class="link"><a href="https://github.com/gouravj25551-afk/FirstReach">GitHub</a></span></div>
     <ul>
-      <li>Finds companies hiring via Google Search API and the HN "Who is hiring" API; an LLM drafts an email per role.</li>
-      <li>Human-in-the-loop: nothing is sent without approval; respects robots.txt and blocks job portals in code.</li>
+      <li>Finds companies hiring through the Google Search API and the HN "Who is hiring" API, then uses an LLM to draft one email per role.</li>
+      <li>Human-in-the-loop by design: nothing is sent without approval; respects robots.txt and blocks job portals in code.</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span><span class="org">Mentio Outreach</span> <span class="stack">| Next.js, Claude API (web search tool), Vercel Cron</span></span><span class="date">2026</span></div>
+    <div class="row"><span><span class="org">Mentio Outreach</span> <span class="stack">— AI lead finder | Next.js, Claude API (web search tool), Vercel Cron</span></span><span class="date">2026</span></div>
     <ul>
-      <li>Daily cron uses the Claude API with web search to find 50–60 mentor prospects and draft a message for each.</li>
+      <li>A daily cron calls the Claude API with web search to find 50–60 mentor prospects and draft a message for each.</li>
     </ul>
   </div>
-  <div class="entry">
-    <div class="row"><span><span class="org">Hasino</span> <span class="stack">| Node.js, TypeScript, PostgreSQL, Clerk, Razorpay</span></span><span class="date">In progress</span></div>
-    <ul>
-      <li>Salon booking marketplace; a payment hold reserves a chair until Razorpay verifies payment, then confirms.</li>
-    </ul>
-  </div>
-
   <h2>Technical Skills</h2>
   <div class="skills">
     <p><b>Languages:</b> TypeScript, JavaScript, Python, C++, SQL</p>
-    <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Vite</p>
+    <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Vite, HTML, CSS</p>
     <p><b>Backend:</b> Node.js, Express, REST APIs, NextAuth, Clerk, Webhooks, Cron jobs</p>
     <p><b>Databases:</b> PostgreSQL, Prisma, Supabase, Cloudflare D1 (SQLite)</p>
-    <p><b>AI:</b> Claude API, Gemini API, LLM tool use, RAG, Prompt design, NumPy, Pandas</p>
-    <p><b>Cloud &amp; Tools:</b> Cloudflare Workers, Vercel, Render, GitHub Actions, Docker, Git</p>
+    <p><b>AI / LLM:</b> Claude API, Gemini API, LLM tool use, RAG, Prompt engineering, NumPy, Pandas</p>
+    <p><b>Cloud &amp; Tools:</b> Cloudflare Workers, Vercel, Render, GitHub Actions, Docker, Git, Linux</p>
+    <p><b>Core concepts:</b> Data Structures &amp; Algorithms, REST API design, Authentication &amp; security, Database design</p>
   </div>
 
   <h2>Achievements</h2>

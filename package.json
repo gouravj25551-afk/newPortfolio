@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "resume": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/resume.pdf \"file://$PWD/resume/resume.html\""
+    "resume": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/resume.pdf \"file://$PWD/resume/resume.html\" && cp public/resume.pdf public/Gourav_Jain_Resume.pdf"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
