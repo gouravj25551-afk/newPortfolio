@@ -21,6 +21,13 @@ export function useTheme() {
     }
   }, [theme])
 
+  // The command palette flips the class directly; follow it.
+  useEffect(() => {
+    const sync = () => setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+    window.addEventListener('theme-change', sync)
+    return () => window.removeEventListener('theme-change', sync)
+  }, [])
+
   const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])
 
   return { theme, toggle }

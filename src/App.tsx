@@ -1,12 +1,14 @@
 import { MotionConfig } from 'framer-motion'
 import { Banner } from './components/Banner'
 import { Hero } from './components/Hero'
-import { About, Connect } from './components/About'
-import { Journey } from './components/Journey'
+import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
+import { OpenSource } from './components/OpenSource'
 import { Skills } from './components/Skills'
 import { Activity } from './components/Activity'
 import { Footer } from './components/Footer'
+import { IndexNav } from './components/IndexNav'
+import { CommandPalette } from './components/CommandPalette'
 
 export default function App() {
   return (
@@ -18,19 +20,21 @@ export default function App() {
         Skip to content
       </a>
 
-      <div className="mx-auto min-h-screen max-w-[860px] border-x border-line bg-surface sm:my-0">
+      <div className="mx-auto min-h-screen max-w-[720px] border-x border-line bg-surface">
         <Banner />
         <main id="main">
           <Hero />
-          <About />
-          <Connect />
-          <Journey />
+          <Experience />
           <Projects />
+          <OpenSource />
           <Skills />
           <Activity />
         </main>
         <Footer />
       </div>
+
+      <IndexNav />
+      <CommandPalette />
     </MotionConfig>
   )
 }

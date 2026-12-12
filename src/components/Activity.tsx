@@ -146,7 +146,7 @@ export function Activity() {
   ].filter(Boolean) as { value: string; label: string }[]
 
   // Without GitHub data, fill the row with the competitive-programming platforms instead.
-  if (failed) stats.push({ value: String(problemSolving.platforms.length), label: 'CP platforms' })
+  if (failed) stats.push({ value: '31', label: 'Upstream PRs' })
 
   return (
     <Section id="activity" title="Activity" flush>

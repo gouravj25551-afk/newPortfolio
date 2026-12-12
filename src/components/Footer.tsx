@@ -1,8 +1,8 @@
 import { Mail } from 'lucide-react'
-import { profile, socials } from '../data/site'
+import { emailAddress, profile } from '../data/site'
 
 export function Footer() {
-  const email = socials.find((s) => s.id === 'email')?.href
+  const email = emailAddress ? `mailto:${emailAddress}` : null
 
   return (
     <footer>
