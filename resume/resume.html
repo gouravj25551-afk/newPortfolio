@@ -3,114 +3,125 @@
 <head>
 <meta charset="utf-8" />
 <title>Gourav Jain — Resume</title>
-<!-- Source for public/resume.pdf. Rebuild with: npm run resume -->
+<!-- Source for public/resume.pdf. Rebuild with: npm run resume
+     Format: one page, single column, plain text (ATS-safe). No photo, age, icons or tables. -->
 <style>
-  @page { size: A4; margin: 9mm 12mm; }
+  @page { size: A4; margin: 10mm 12mm 9mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 9.2pt; line-height: 1.27; color: #111; }
+  body {
+    font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    font-size: 10.2pt; line-height: 1.32; color: #111;
+  }
   a { color: inherit; text-decoration: none; }
-  h1 { font-size: 20pt; letter-spacing: -0.3pt; }
-  .contact { margin-top: 2pt; color: #333; font-size: 9pt; }
-  .contact a { border-bottom: 0.5pt solid #999; }
-  .summary { margin-top: 5pt; }
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.8pt; border-bottom: 0.8pt solid #111; padding-bottom: 1.5pt; margin: 7pt 0 3pt; }
-  .row { display: flex; justify-content: space-between; gap: 8pt; }
-  .entry { margin-bottom: 3.5pt; }
-  .title { font-weight: 700; }
-  .meta { color: #444; white-space: nowrap; }
-  .sub { color: #444; font-style: italic; }
-  ul { margin: 1.5pt 0 0 12pt; }
-  li { margin-bottom: 0.5pt; }
-  .skills div { margin-bottom: 1.5pt; }
-  .skills b { display: inline-block; min-width: 82pt; }
+
+  header { text-align: center; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: 0.2pt; }
+  .contact { margin-top: 3pt; font-size: 9.4pt; line-height: 1.45; color: #222; }
+  .contact .sep { color: #888; margin: 0 3pt; }
+  .contact a { border-bottom: 0.4pt solid #aaa; }
+
+  h2 {
+    font-size: 10.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9pt;
+    border-bottom: 0.7pt solid #111; padding-bottom: 1.5pt; margin: 10pt 0 4pt;
+  }
+  .entry { margin-bottom: 5.5pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; }
+  .date { white-space: nowrap; }
+  .loc { white-space: nowrap; font-style: italic; }
+  .stack { font-style: italic; color: #333; }
+  .link { white-space: nowrap; font-size: 9.2pt; }
+  .link a { border-bottom: 0.4pt solid #aaa; }
+
+  ul { margin: 2pt 0 0 13pt; }
+  li { margin-bottom: 1.4pt; padding-left: 1pt; }
+  li::marker { font-size: 8pt; }
+
+  .skills p { margin-bottom: 2pt; }
 </style>
 </head>
 <body>
-  <h1>Gourav Jain</h1>
-  <div class="contact">
-    Full-stack Developer · AI &nbsp;|&nbsp; Haryana, India &nbsp;|&nbsp; gouravjain3107@gmail.com &nbsp;|&nbsp;
-    <a href="https://gouravjain.me">gouravjain.me</a> &nbsp;|&nbsp;
-    <a href="https://github.com/gouravj25551-afk">github.com/gouravj25551-afk</a> &nbsp;|&nbsp;
-    <a href="https://www.linkedin.com/in/gourav-jain-43841b37a/">LinkedIn</a> &nbsp;|&nbsp;
-    <a href="https://leetcode.com/u/JAINGOURAV/">LeetCode</a>
-  </div>
-  <p class="summary">Full-stack developer who builds and runs production SaaS and AI tools. 30 merged pull requests to Sugar Labs' Music Blocks. Seeking a full-stack or AI engineering internship.</p>
+  <header>
+    <h1>Gourav Jain</h1>
+    <div class="contact">
+      Haryana, India<span class="sep">|</span>gouravjain3107@gmail.com<span class="sep">|</span><a href="https://gouravjain.me">gouravjain.me</a><br /><a href="https://github.com/gouravj25551-afk">github.com/gouravj25551-afk</a><span class="sep">|</span><a href="https://www.linkedin.com/in/gourav-jain-43841b37a/">linkedin.com/in/gourav-jain-43841b37a</a><span class="sep">|</span><a href="https://leetcode.com/u/JAINGOURAV/">leetcode.com/u/JAINGOURAV</a>
+    </div>
+  </header>
 
   <h2>Education</h2>
   <div class="entry">
-    <div class="row"><span><span class="title">Rishihood University × Newton School of Technology</span> — B.Tech, Computer Science &amp; AI</span><span class="meta">Expected 2029</span></div>
+    <div class="row"><span class="org">Rishihood University × Newton School of Technology</span><span class="date">2025 – 2029 (expected)</span></div>
+    <div class="row"><span class="role">B.Tech in Computer Science and Artificial Intelligence</span><span class="loc">Sonipat, Haryana</span></div>
   </div>
 
   <h2>Experience</h2>
   <div class="entry">
-    <div class="row"><span class="title">Open Source Contributor — Sugar Labs (Music Blocks)</span><span class="meta">Aug 2026 – Present · Remote</span></div>
+    <div class="row"><span class="org">Sugar Labs — Music Blocks</span><span class="date">Aug 2026 – Present</span></div>
+    <div class="row"><span class="role">Open Source Contributor</span><span class="loc">Remote</span></div>
     <ul>
-      <li>Merged <b>30 pull requests</b> into Music Blocks, a JavaScript visual music-programming platform used in classrooms; 3 more in review.</li>
-      <li>Fixed MusicXML, microtonal and 21-EDO tuning import bugs, the JavaScript code exporter (fall-through switch defaults) and named-block execution.</li>
-      <li>Improved editor reliability: macOS Cmd+Z undo, toolbar/tooltip crashes, canvas controls after fullscreen resize, widget state saved on close.</li>
+      <li>Merged <b>30 pull requests</b> into Music Blocks, a large JavaScript music-programming platform used in classrooms.</li>
+      <li>Fixed music-theory bugs: MusicXML accidentals, microtonal notes, 21-EDO mode imports, invalid octave ratios.</li>
+      <li>Fixed the JavaScript exporter so <i>switch</i> defaults no longer fall through; made named blocks run correctly.</li>
+      <li>Fixed editor bugs: macOS Cmd+Z undo, toolbar crashes, canvas controls after resize, widget state on close.</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span><span class="title">Founder &amp; Sole Engineer — WebWatch</span> (<a href="https://webwatch.site">webwatch.site</a>) · React, Cloudflare Workers, D1</span><span class="meta">2026 – Present</span></div>
+    <div class="row"><span><span class="org">WebWatch</span> <span class="stack">— Uptime monitoring SaaS</span></span><span class="date">2026 – Present</span></div>
+    <div class="row"><span class="role">Founder &amp; Sole Engineer</span><span class="link"><a href="https://webwatch.site">webwatch.site</a></span></div>
     <ul>
-      <li>Built and run an uptime-monitoring SaaS end to end; one Cloudflare Worker serves the React app, REST API and cron scheduler on D1.</li>
-      <li>Confirm downtime with 3 retries before opening an incident; track recovery, uptime % and 1/7/30-day history.</li>
-      <li>Built durable alerting: Resend email logged and retried on failure, Slack via OAuth, and team alerts for up to 5 recipients.</li>
-      <li>Hardened outbound checks against SSRF: blocked private/reserved IPs, validated redirects and pinned DNS addresses.</li>
-      <li>Fixed production incidents: a scheduler that stopped after the first daily check, and queries that exhausted the database's daily read limit.</li>
+      <li>Built and run it end to end: one Cloudflare Worker serves the React app, REST API and 1-minute cron on D1.</li>
+      <li>Cut false alerts by confirming downtime with 3 attempts before opening an incident; tracks 1/7/30-day uptime.</li>
+      <li>Built alerting with retried email (Resend), Slack via OAuth, and team alerts for up to 5 recipients.</li>
+      <li>Hardened checks against SSRF: blocked private/reserved IPs, validated redirects, pinned resolved DNS.</li>
+      <li>Fixed production incidents: a scheduler that stalled after one run, and queries exhausting the DB read limit.</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span><span class="title">Full-stack Developer — Mentio</span> (<a href="https://mentio-lac.vercel.app">mentio-lac.vercel.app</a>) · Next.js, PostgreSQL, Supabase</span><span class="meta">2026</span></div>
+    <div class="row"><span><span class="org">Mentio</span> <span class="stack">— Mentorship marketplace</span></span><span class="date">2026</span></div>
+    <div class="row"><span class="role">Full-stack Developer</span><span class="link"><a href="https://mentio-lac.vercel.app">mentio-lac.vercel.app</a></span></div>
     <ul>
-      <li>Built the launch foundation of a mentorship marketplace: Supabase, mentor approval queue, transactional email and CI.</li>
-      <li>Booking engine generates time-zone-aware slots and prevents double bookings with advisory locks and a PostgreSQL exclusion constraint.</li>
-      <li>Auth with NextAuth v5: email verification, hashed single-use reset tokens, database-backed rate limits, server-side role checks.</li>
+      <li>Built a time-zone-aware booking engine that blocks double bookings via advisory locks + exclusion constraint.</li>
+      <li>Auth with NextAuth v5: email verification, hashed reset tokens, DB-backed rate limits, server-side role checks.</li>
+      <li>Set up the launch foundation: Supabase, mentor approval queue, transactional email and CI.</li>
     </ul>
   </div>
 
   <h2>Projects</h2>
   <div class="entry">
-    <div class="row"><span><span class="title">FirstReach — AI job outreach with human approval</span> · TypeScript, Node.js, LLM API, GitHub Actions</span><a class="meta" href="https://github.com/gouravj25551-afk/FirstReach">GitHub</a></div>
+    <div class="row"><span><span class="org">FirstReach</span> <span class="stack">| TypeScript, Node.js, LLM API, GitHub Actions</span></span><span class="link"><a href="https://github.com/gouravj25551-afk/FirstReach">github.com/gouravj25551-afk/FirstReach</a></span></div>
     <ul>
-      <li>Finds companies hiring in a niche via Google Programmable Search and the HN "Who is hiring" API, then drafts a cold email per role with an LLM.</li>
-      <li>Nothing is sent automatically: every email waits for human approval; respects robots.txt and hard-blocks job portals in code.</li>
+      <li>Finds companies hiring via Google Search API and the HN "Who is hiring" API; an LLM drafts an email per role.</li>
+      <li>Human-in-the-loop: nothing is sent without approval; respects robots.txt and blocks job portals in code.</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span><span class="title">Mentio Outreach — AI lead finder</span> · Next.js, Claude API (web search tool), Vercel Cron</span></div>
+    <div class="row"><span><span class="org">Mentio Outreach</span> <span class="stack">| Next.js, Claude API (web search tool), Vercel Cron</span></span><span class="date">2026</span></div>
     <ul>
-      <li>Daily cron uses the Claude API with server-side web search to find 50–60 mentor prospects and draft a personal message for each; a human sends it.</li>
+      <li>Daily cron uses the Claude API with web search to find 50–60 mentor prospects and draft a message for each.</li>
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><span><span class="title">Hasino — Salon booking marketplace</span> · Node.js, PostgreSQL, Clerk, Razorpay</span></div>
+    <div class="row"><span><span class="org">Hasino</span> <span class="stack">| Node.js, TypeScript, PostgreSQL, Clerk, Razorpay</span></span><span class="date">In progress</span></div>
     <ul>
-      <li>Availability engine with chair-based capacity; a payment hold reserves a chair and confirms the booking only after Razorpay verifies payment.</li>
-    </ul>
-  </div>
-  <div class="entry">
-    <div class="row"><span><span class="title">DocDoor — Clinic OPD management</span> · Next.js, Prisma, PostgreSQL, Clerk</span><a class="meta" href="https://doc-door-kt6r-gouravj25551-afks-projects.vercel.app/">Live</a></div>
-    <ul>
-      <li>Real-time patient queue: a patient registered at reception appears instantly in the doctor's queue; role-based access for owner, doctor and front desk.</li>
+      <li>Salon booking marketplace; a payment hold reserves a chair until Razorpay verifies payment, then confirms.</li>
     </ul>
   </div>
 
   <h2>Technical Skills</h2>
   <div class="skills">
-    <div><b>Languages</b> TypeScript, JavaScript, Python, C++, SQL</div>
-    <div><b>Frontend</b> React, Next.js, Tailwind CSS, Vite</div>
-    <div><b>Backend</b> Node.js, Express, REST APIs, NextAuth, Clerk, webhooks, cron jobs</div>
-    <div><b>Databases</b> PostgreSQL, Prisma, Supabase, Cloudflare D1 (SQLite)</div>
-    <div><b>AI</b> Claude API, Gemini API, LLM tool use, RAG, prompt design, NumPy, Pandas</div>
-    <div><b>Cloud &amp; Tools</b> Cloudflare Workers, Vercel, Render, GitHub Actions, Docker, Git</div>
+    <p><b>Languages:</b> TypeScript, JavaScript, Python, C++, SQL</p>
+    <p><b>Frontend:</b> React, Next.js, Tailwind CSS, Vite</p>
+    <p><b>Backend:</b> Node.js, Express, REST APIs, NextAuth, Clerk, Webhooks, Cron jobs</p>
+    <p><b>Databases:</b> PostgreSQL, Prisma, Supabase, Cloudflare D1 (SQLite)</p>
+    <p><b>AI:</b> Claude API, Gemini API, LLM tool use, RAG, Prompt design, NumPy, Pandas</p>
+    <p><b>Cloud &amp; Tools:</b> Cloudflare Workers, Vercel, Render, GitHub Actions, Docker, Git</p>
   </div>
 
   <h2>Achievements</h2>
   <ul>
-    <li><b>31 merged upstream pull requests</b> across Sugar Labs (30) and the JSON Schema website (1).</li>
-    <li>Solved <b>350+ DSA problems</b> across LeetCode, Codeforces and CodeChef.</li>
-    <li>Built, launched and operate a live SaaS product (WebWatch) as a solo developer.</li>
+    <li><b>31 merged upstream pull requests</b> across two open-source organisations: Sugar Labs (30) and JSON Schema (1).</li>
+    <li>Solved <b>350+ data structures and algorithms problems</b> across LeetCode, Codeforces and CodeChef.</li>
   </ul>
 </body>
 </html>

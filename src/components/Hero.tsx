@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { FileText, Mail, MapPin, Moon, Sun } from "lucide-react";
 import { emailAddress, profile, socials } from "../data/site";
 import { useTheme } from "../hooks/useTheme";
@@ -9,6 +10,46 @@ function Kbd({ children }: { children: string }) {
     <kbd className="grid h-5 min-w-5 place-items-center rounded border border-line bg-subtle px-1 font-mono text-[10px] text-muted">
       {children}
     </kbd>
+  );
+}
+
+const roles = ["Full-stack Developer", "Open Source Contributor", "Indie Hacker"];
+
+/** Types each role, holds it, deletes it, then moves to the next. */
+function TypedRole() {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const word = roles[i];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(word.length);
+      return;
+    }
+    const full = !deleting && n === word.length;
+    const empty = deleting && n === 0;
+    const id = window.setTimeout(
+      () => {
+        if (full) setDeleting(true);
+        else if (empty) {
+          setDeleting(false);
+          setI((i + 1) % roles.length);
+        } else setN(n + (deleting ? -1 : 1));
+      },
+      full ? 1800 : empty ? 300 : deleting ? 35 : 70,
+    );
+    return () => window.clearTimeout(id);
+  }, [n, deleting, i, word.length]);
+
+  return (
+    <p className="h-5 text-[14px] text-muted">
+      <span className="sr-only">{roles.join(", ")}</span>
+      <span aria-hidden="true">
+        {word.slice(0, n)}
+        <span className="ml-px inline-block h-[15px] w-[1.5px] translate-y-[3px] animate-blink bg-fg" />
+      </span>
+    </p>
   );
 }
 
@@ -36,7 +77,8 @@ export function Hero() {
             <h1 className="text-2xl font-semibold sm:text-[1.7rem]">
               {profile.name}
             </h1>
-            <p className="flex items-center gap-1.5 text-xs text-faint">
+            <TypedRole />
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-faint">
               {profile.age} <span aria-hidden="true">·</span>{" "}
               <MapPin size={11} aria-hidden="true" /> {profile.location}
             </p>
@@ -66,10 +108,12 @@ export function Hero() {
         </div>
       </div>
 
-      <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted">
-        I build <span className="text-fg">full-stack products</span> and the{" "}
-        <span className="text-fg">AI tools</span> around them. Open to
-        internships.
+      <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-fg">
+        I build things for the internet, ship them fast, and keep fixing them
+        in public.
+      </p>
+      <p className="mt-1.5 text-[13px] text-faint">
+        Open to full-stack &amp; AI internships.
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
