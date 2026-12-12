@@ -106,14 +106,20 @@ function Scene() {
       <rect x="74" y="96" width="72" height="76" rx="12" fill="#18181b" />
 
       {/* Torso (hoodie) */}
-      <path d="M82 172 L85 136 Q88 121 101 118 L119 118 Q132 121 135 136 L138 172 Z" fill={HOODIE} />
+      <path d="M79 172 L82 134 Q85 120 100 117 L120 117 Q135 120 138 134 L141 172 Z" fill={HOODIE} />
       <path d="M101 118 Q110 128 119 118" fill="none" stroke="#4f46e5" strokeWidth="3" strokeLinecap="round" />
 
       {/* Head, bobbing to the music */}
       <g className="head-bob">
         <rect x="105" y="108" width="10" height="11" fill="#d9a07a" />
-        <circle cx="110" cy="97" r="17" fill={SKIN} />
-        <path d="M93 96 Q91 77 110 77 Q130 77 127 96 Q122 85 110 87 Q99 85 93 96 Z" fill="#1c1917" />
+        <rect x="93.5" y="80" width="33" height="35" rx="14" fill={SKIN} />
+        {/* Short crop with a messy fringe */}
+        <path d="M94 91 Q93 77 110 76 Q127 77 126 91 Q124 85 120 86 L117 82 L113 86 L108 82 L104 86 L100 83 Q96 85 94 91 Z" fill="#1c1917" />
+        {/* Stubble beard along the jaw */}
+        <path d="M94.5 100 Q95 115 110 115.5 Q125 115 125.5 100 Q122 109 110 110 Q98 109 94.5 100 Z" fill="#3b2418" opacity="0.6" />
+        {/* Eyebrows */}
+        <rect x="101" y="92" width="6" height="1.8" rx="0.9" fill="#1c1917" />
+        <rect x="113" y="92" width="6" height="1.8" rx="0.9" fill="#1c1917" />
         <g className="blink">
           <rect x="102.5" y="96" width="2.6" height="4" rx="1.3" fill="#1c1917" />
           <rect x="114.9" y="96" width="2.6" height="4" rx="1.3" fill="#1c1917" />
