@@ -172,6 +172,22 @@ section[id] { scroll-margin-top: 64px; }
 }
 @keyframes field-drift { to { background-position: 120px 60px; } }
 
+/* Open source org cards: tinted glow and a top accent on hover */
+.org-card { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+.org-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tint), transparent);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.org-card::after {
+  content: ""; position: absolute; inset: auto -30% -60% auto; width: 70%; aspect-ratio: 1;
+  border-radius: 9999px; background: var(--tint); filter: blur(60px); opacity: 0.08;
+  transition: opacity 0.4s ease; pointer-events: none;
+}
+.org-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tint) 45%, var(--line)); box-shadow: 0 12px 30px -16px color-mix(in srgb, var(--tint) 60%, transparent); }
+.org-card:hover::before { opacity: 1; }
+.org-card:hover::after { opacity: 0.18; }
+
 /* Banner scene */
 .head-bob { transform-box: fill-box; transform-origin: 50% 100%; animation: head-bob 0.9s ease-in-out infinite alternate; }
 @keyframes head-bob { to { transform: translateY(1.6px) rotate(-1.5deg); } }

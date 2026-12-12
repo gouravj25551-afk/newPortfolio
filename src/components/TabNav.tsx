@@ -2,8 +2,8 @@ import { motion } from 'framer-motion'
 import { nav } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 
-/** Shorter labels so all tabs fit on a phone. */
-const short: Record<string, string> = { experience: 'Work', opensource: 'OSS', activity: 'Stats' }
+/** Shorter labels so all tabs fit on a phone (Home is hidden there too). */
+const short: Record<string, string> = { experience: 'Work', opensource: 'Open Source', activity: 'Stats' }
 
 const tabs = [{ id: 'hero', label: 'Home' }, ...nav]
 const ids = tabs.map((t) => t.id)
@@ -18,7 +18,7 @@ export function TabNav() {
         {tabs.map((t) => {
           const on = active === t.id
           return (
-            <li key={t.id}>
+            <li key={t.id} className={t.id === 'hero' ? 'hidden sm:block' : undefined}>
               <a
                 href={`#${t.id}`}
                 aria-current={on ? 'true' : undefined}

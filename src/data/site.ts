@@ -234,6 +234,40 @@ export const contributions: Contribution[] = [
   { repo: 'json-schema-org/website', title: 'Fix a broken author avatar path in a blog post', date: '2026' },
 ]
 
+export type OpenSourceOrg = {
+  org: string
+  name: string
+  repo: string
+  about: string
+  merged: number
+  tint: string
+  url: string
+}
+
+const prsIn = (repo: string) =>
+  `https://github.com/${repo}/pulls?q=is%3Apr+author%3Agouravj25551-afk+is%3Amerged`
+
+export const openSourceOrgs: OpenSourceOrg[] = [
+  {
+    org: 'sugarlabs',
+    name: 'Sugar Labs',
+    repo: 'musicblocks',
+    about: 'Visual music programming, used in classrooms',
+    merged: 30,
+    tint: '#f59e0b',
+    url: prsIn('sugarlabs/musicblocks'),
+  },
+  {
+    org: 'json-schema-org',
+    name: 'JSON Schema',
+    repo: 'website',
+    about: 'The JSON Schema spec and its website',
+    merged: 1,
+    tint: '#3b82f6',
+    url: prsIn('json-schema-org/website'),
+  },
+]
+
 export const openSourceAllUrl =
   'https://github.com/pulls?q=is%3Apr+author%3Agouravj25551-afk+is%3Amerged+-user%3Agouravj25551-afk'
 
