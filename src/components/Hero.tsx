@@ -22,11 +22,14 @@ export function Hero() {
     <section id="hero" aria-label="Introduction" className="px-5 pb-8 sm:px-8">
       <div className="-mt-10 flex items-end justify-between gap-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-          <div
-            aria-hidden="true"
-            className="relative z-10 grid size-20 shrink-0 place-items-center rounded-2xl border-4 border-surface bg-solid font-mono text-2xl font-semibold text-on-solid shadow-sm sm:size-24"
-          >
-            GJ
+          <div className="relative z-10 size-20 shrink-0 rounded-2xl border-4 border-surface bg-subtle shadow-sm sm:size-24">
+            <img
+              src="/avatar.jpg"
+              alt={profile.name}
+              width={96}
+              height={96}
+              className="size-full rounded-xl object-cover"
+            />
             <span className="absolute -right-1 -bottom-1 size-4 rounded-full border-[3px] border-surface bg-live" />
           </div>
           <div className="relative pb-1">
